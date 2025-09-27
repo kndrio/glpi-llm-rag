@@ -1,0 +1,11 @@
+id,name,answer,category
+1,"Como acessar o helpdesk","Para acessar o helpdesk, acesse o portal em https://helpdesk.exemplo.com.br e faça login com suas credenciais institucionais. Caso não possua conta, solicite ao administrador.","Sistemas"
+2,"Política de senhas","Senhas devem conter no mínimo 8 caracteres, incluindo letras maiúsculas, minúsculas, números e símbolos. Senhas devem ser alteradas a cada 90 dias.","Sistemas"
+3,"Como configurar email no celular","1. Acesse Configurações > Contas > Adicionar conta. 2. Selecione Exchange. 3. Insira seu email institucional. 4. Servidor: mail.exemplo.com.br 5. Domínio: exemplo.com.br","Redes"
+4,"Procedimento para backup","Backups automáticos são realizados diariamente às 02:00. Para backup manual, acesse o sistema e clique em 'Backup' no menu Ferramentas. Mantenha cópias locais importantes.","Sistemas"
+5,"Como conectar na VPN","1. Baixe o cliente VPN FortiClient. 2. Configure nova conexão. 3. Servidor: vpn.exemplo.com.br 4. Porta: 10443. 5. Use suas credenciais institucionais para conexão.","Redes"
+6,"Instalação de impressoras","Para instalar impressoras de rede: 1. Painel de Controle > Dispositivos e Impressoras. 2. Adicionar impressora. 3. Impressora de rede. 4. IP da impressora conforme lista no servidor.","Hardware"
+7,"Solicitação de licenças de software","Licenças de software devem ser solicitadas via helpdesk. Informe: nome do software, versão desejada, justificativa de uso e centro de custo para cobrança.","Sistemas"
+8,"Política de uso da internet","O uso da internet deve ser para fins profissionais e educacionais. Evite sites de entretenimento durante horário comercial. Downloads de arquivos grandes devem ser agendados.","Redes"
+9,"Como reportar problemas de hardware","Para problemas de hardware: 1. Abra chamado no helpdesk. 2. Descreva o problema detalhadamente. 3. Informe número do patrimônio do equipamento. 4. Aguarde atendimento técnico.","Hardware"
+10,"Recuperação de arquivos deletados","Arquivos deletados podem ser recuperados da Lixeira em até 30 dias. Para arquivos do servidor, solicite restauração do backup via helpdesk informando data e localização do arquivo.","Sistemas"

@@ -1,0 +1,121 @@
+{
+    "name": "GLPI RAG + LLaMA 3.2 Workflow",
+    "nodes": [
+      {
+        "parameters": {
+          "url": "http://localhost/apirest.php/Ticket",
+          "responseFormat": "json",
+          "options": {
+            "search": "criteria[0][field]=status&criteria[0][searchtype]=equals&criteria[0][value]=1"
+          }
+        },
+        "name": "Polling GLPI Tickets",
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 1,
+        "position": [250, 300]
+      },
+      {
+        "parameters": {
+          "keepOnlySet": true,
+          "values": {
+            "string": [
+              { "name": "ticket_id", "value": "={{$json[\"id\"]}}" },
+              { "name": "title", "value": "={{$json[\"name\"]}}" },
+              { "name": "description", "value": "={{$json[\"content\"]}}" },
+              { "name": "category", "value": "={{$json[\"itilcategories_id\"]}}" }
+            ]
+          }
+        },
+        "name": "Orquestrador (Set Ticket Data)",
+        "type": "n8n-nodes-base.set",
+        "typeVersion": 2,
+        "position": [450, 300]
+      },
+      {
+        "parameters": {
+          "url": "http://localhost:5005/consulta",
+          "method": "POST",
+          "responseFormat": "json",
+          "jsonParameters": true,
+          "bodyParametersJson": "={ \"pergunta\": $json[\"description\"] }"
+        },
+        "name": "API RAG Consulta",
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 1,
+        "position": [650, 300]
+      },
+      {
+        "parameters": {
+          "functionCode": "return [{\n  prompt: \"Chamado: \" + $json.description + \"\\n\\nDocumentos relevantes: \" + JSON.stringify($json) + \"\\n\\nResposta:\"\n}];"
+        },
+        "name": "Montar Prompt LLM",
+        "type": "n8n-nodes-base.function",
+        "typeVersion": 1,
+        "position": [850, 300]
+      },
+      {
+        "parameters": {
+          "url": "http://localhost:11434/api/generate",
+          "method": "POST",
+          "responseFormat": "json",
+          "jsonParameters": true,
+          "bodyParametersJson": "={ \"model\": \"llama3.2\", \"prompt\": $json[\"prompt\"] }"
+        },
+        "name": "Ollama LLaMA 3.2",
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 1,
+        "position": [1050, 300]
+      },
+      {
+        "parameters": {
+          "url": "http://localhost/apirest.php/Ticket/{{$json[\"ticket_id\"]}}/TicketFollowUp",
+          "method": "POST",
+          "jsonParameters": true,
+          "responseFormat": "json",
+          "bodyParametersJson": "={ \"input\": { \"content\": $json[\"response\"] , \"is_private\": 0 } }"
+        },
+        "name": "GLPI FollowUp",
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 1,
+        "position": [1250, 300]
+      }
+    ],
+    "connections": {
+      "Polling GLPI Tickets": {
+        "main": [
+          [
+            { "node": "Orquestrador (Set Ticket Data)", "type": "main", "index": 0 }
+          ]
+        ]
+      },
+      "Orquestrador (Set Ticket Data)": {
+        "main": [
+          [
+            { "node": "API RAG Consulta", "type": "main", "index": 0 }
+          ]
+        ]
+      },
+      "API RAG Consulta": {
+        "main": [
+          [
+            { "node": "Montar Prompt LLM", "type": "main", "index": 0 }
+          ]
+        ]
+      },
+      "Montar Prompt LLM": {
+        "main": [
+          [
+            { "node": "Ollama LLaMA 3.2", "type": "main", "index": 0 }
+          ]
+        ]
+      },
+      "Ollama LLaMA 3.2": {
+        "main": [
+          [
+            { "node": "GLPI FollowUp", "type": "main", "index": 0 }
+          ]
+        ]
+      }
+    }
+  }
+  

@@ -1,0 +1,40 @@
+# GLPI RAG - Dependências do Projeto
+# Para instalar: pip install -r requirements.txt
+
+# Core ML/AI dependencies
+sentence-transformers>=4.0.0
+faiss-cpu>=1.10.0
+numpy>=1.25.0
+pandas>=2.0.0
+scikit-learn>=1.6.0
+
+# Web framework
+flask>=3.0.0
+
+# Data processing
+jupyter>=1.0.0
+notebook>=7.0.0
+
+# Database connectivity (opcional - para conexão com GLPI MySQL)
+# mysqlclient>=2.2.0  # Descomente se precisar conectar ao MySQL
+
+# Development and testing
+pytest>=8.0.0
+pytest-cov>=4.0.0
+
+# Data visualization (opcional)
+matplotlib>=3.7.0
+seaborn>=0.12.0
+
+# Additional useful packages
+tqdm>=4.66.0
+python-dotenv>=1.0.0
+requests>=2.32.0
+
+# Security and privacy (para anonimização)
+# presidio-analyzer>=2.2.0  # Descomente para PII detection avançada
+# spacy>=3.7.0              # Descomente para NLP processing
+
+# Production deployment (opcional)
+gunicorn>=21.0.0
+waitress>=3.0.0
