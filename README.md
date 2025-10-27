@@ -287,9 +287,9 @@ Distribuído sob a licença MIT. Veja `LICENSE` para mais informações.
 
 Para questões e suporte:
 
-- 📧 Email: [seu-email@exemplo.com]
-- 🐛 Issues: [GitHub Issues](https://github.com/seu-usuario/glpi-rag/issues)
-- 📖 Documentação: [Wiki do projeto](https://github.com/seu-usuario/glpi-rag/wiki)
+- 📧 Email: [email@knd.rio]
+- 🐛 Issues: [GitHub Issues](https://github.com/kndrio/glpi-llm-rag/issues)
+- 📖 Documentação: [Wiki do projeto](https://github.com/kndrio/glpi-llm-rag/wiki)
 
 ---
 
